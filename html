@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misi Detektif Lingkaran: Menemukan Rahasia Keliling!</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (ramah anak untuk judul) & Nunito (bersih & nyaman dibaca) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#F9F4EC',
+              200: '#EFE5D6',
+              300: '#DFD0BA',
+            },
+            sand: {
+              100: '#F6EFE4',
+              200: '#EADCC8',
+              300: '#D6C2A7',
+            },
+            wood: {
+              500: '#8A6D62',
+              600: '#6F544A',
+              700: '#573F37',
+              800: '#422E27',
+            },
+            sage: {
+              100: '#ECF2E8',
+              200: '#D6E2CE',
+              400: '#9EB190',
+              600: '#6E825E',
+              700: '#536446',
+            },
+            terracotta: {
+              100: '#F9ECE6',
+              200: '#F0CFC1',
+              400: '#D28365',
+              500: '#BE6B4C',
+              600: '#A35538',
+            },
+            warmgold: {
+              100: '#FBF3DC',
+              200: '#F4E3B0',
+              400: '#E3BE62',
+              500: '#CFA53E',
+              700: '#8D6E1B',
+            }
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 25px -5px rgba(87, 63, 55, 0.08), 0 4px 10px -2px rgba(87, 63, 55, 0.04)',
+            'card': '0 6px 0 0 #DFD0BA',
+            'btn-terracotta': '0 4px 0 0 #9B4E32',
+            'btn-sage': '0 4px 0 0 #536446',
+            'btn-gold': '0 4px 0 0 #A88224',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F9F4EC;
+      color: #422E27;
+      font-family: 'Nunito', sans-serif;
+      background-image: radial-gradient(#DFD0BA 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Custom Range Slider ramah anak */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 12px;
+      border-radius: 999px;
+      background: #E5D6C1;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #D98A6C;
+      border: 4px solid #FAF6F0;
+      box-shadow: 0 3px 8px rgba(93, 64, 55, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    /* Animasi SVG ringan untuk soal cerita */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    @keyframes runnerOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes bouncePop {
+      0% { transform: scale(0.85); opacity: 0; }
+      60% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .animate-spin-slow {
+      animation: spinSlow 7s linear infinite;
+      transform-origin: center;
+    }
+    .animate-pulse-soft {
+      animation: pulseSoft 2.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .animate-orbit {
+      animation: runnerOrbit 6s linear infinite;
+      transform-origin: 50px 50px;
+    }
+    .animate-pop {
+      animation: bouncePop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .btn-push {
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-push:active {
+      transform: translateY(3px);
+      box-shadow: none !important;
+    }
+
+    /* Mode Cetak / Print Styles */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        color: #1F1F1F !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .zone-panel {
+        display: block !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1.5px solid #BCA993 !important;
+        break-inside: avoid;
+        margin-bottom: 16px !important;
+      }
+      input, textarea {
+        border: 1px solid #8A6D62 !important;
+        background: #FFFDF9 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16 selection:bg-warmgold-200 selection:text-wood-800">
+
+  <!-- Canvas Konfeti Lembut (Overlay tanpa menghalangi klik) -->
+  <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Floating Navigation / Zone Switcher -->
+  <nav class="sticky top-3 z-40 max-w-5xl mx-auto px-4 no-print">
+    <div class="bg-cream-50/95 backdrop-blur-md border-2 border-cream-300 rounded-2xl px-3.5 py-2.5 shadow-soft flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-xl bg-terracotta-400 text-white flex items-center justify-center font-display text-lg shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            <path d="M8 11h6" stroke-linecap="round" stroke-dasharray="2 2" />
+          </svg>
+        </span>
+        <div>
+          <span class="font-display font-bold text-wood-700 text-sm sm:text-base block leading-tight">Detektif Lingkaran</span>
+          <span class="text-[11px] text-wood-500 font-bold">Kelas 5 SD • 80 Menit (15.20–17.00, Istirahat 16.00–16.20)</span>
+        </div>
+      </div>
+
+      <!-- Navigasi 3 Zona Utama -->
+      <div class="flex flex-wrap items-center gap-1.5 text-xs font-extrabold" role="tablist" aria-label="Navigasi Zona Pembelajaran">
+        <button onclick="switchZone('lab')" id="navZone-lab" role="tab" aria-selected="true"
+          class="zone-nav-btn px-3 py-1.5 rounded-xl bg-terracotta-400 text-white shadow-sm transition flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded-full bg-white/25 text-[10px] flex items-center justify-center">1</span>
+          <span>Lab Tali (Guru & Tim)</span>
+        </button>
+        <button onclick="switchZone('lkpd')" id="navZone-lkpd" role="tab" aria-selected="false"
+          class="zone-nav-btn px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-wood-700 border border-cream-300 transition flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded-full bg-sage-200 text-wood-800 text-[10px] flex items-center justify-center">2</span>
+          <span>Tabel LKPD (Siswa)</span>
+        </button>
+        <button onclick="switchZone('soal')" id="navZone-soal" role="tab" aria-selected="false"
+          class="zone-nav-btn px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-wood-700 border border-cream-300 transition flex items-center gap-1.5">
+          <span class="w-4 h-4 rounded-full bg-warmgold-200 text-wood-800 text-[10px] flex items-center justify-center">3</span>
+          <span>Misi Soal</span>
+        </button>
+      </div>
+
+      <!-- Progress & Action -->
+      <div class="flex items-center gap-2">
+        <div class="bg-sage-100 border border-sage-400/50 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+          <span class="text-xs font-bold text-sage-700">Bintang:</span>
+          <span id="starCounter" class="font-display font-bold text-sm text-wood-700">0 / 8</span>
+        </div>
+        <button onclick="openSummaryModal()" class="btn-push bg-warmgold-400 hover:bg-warmgold-500 text-wood-800 font-display font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-btn-gold flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Hasil</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 pt-6 space-y-7">
+
+    <!-- Banner Ringkas Waktu & Alur Zona -->
+    <div class="bg-sand-100 border-2 border-cream-300 rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs no-print">
+      <div class="flex flex-wrap items-center gap-2 text-wood-700 font-bold">
+        <span class="bg-sage-200 text-wood-800 px-2.5 py-1 rounded-lg">Sesi 1: 15.20–16.00 (40 mnt)</span>
+        <span class="bg-warmgold-200 text-wood-800 px-2.5 py-1 rounded-lg">Istirahat: 16.00–16.20</span>
+        <span class="bg-terracotta-100 text-terracotta-600 px-2.5 py-1 rounded-lg border border-terracotta-200">Sesi 2: 16.20–17.00 (40 mnt)</span>
+      </div>
+      <span class="text-wood-600 font-semibold">Pilih zona di atas sesuai giliran penjelasan tim atau pengisian siswa.</span>
+    </div>
+
+    <!-- =========================================================
+         ZONA 1: LAB TALI (MODE PENJELASAN GURU & TIM)
+         ========================================================= -->
+    <section id="zone-lab" class="zone-panel space-y-6">
+      <div class="bg-cream-50 border-2 border-cream-300 rounded-3xl p-6 sm:p-8 shadow-card print-card space-y-6">
+        <!-- Header Zona 1 -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-cream-200 pb-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-terracotta-600 bg-terracotta-100 border border-terracotta-200 px-3 py-1 rounded-full mb-1.5">
+              <span>Zona 1 • Mode Penjelasan Guru & Tim</span>
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-bold text-wood-700 leading-tight">
+              Lab Tali: Melilitkan & Meluruskan Keliling Lingkaran
+            </h1>
+            <p class="text-sm text-wood-600 mt-1">
+              Dirancang untuk demonstrasi bersama tim di depan kelas sebelum anak-anak mengisi Tabel LKPD di Zona 2.
+            </p>
+          </div>
+
+          <!-- Pengingat Cepat r vs d -->
+          <div class="bg-warmgold-100 border-2 border-warmgold-400/60 rounded-2xl px-4 py-3 text-xs sm:text-sm shrink-0">
+            <p class="font-display font-bold text-wood-700 mb-0.5">Kunci Unsur Lingkaran:</p>
+            <p class="text-wood-700 font-semibold">• Diameter (<strong class="text-terracotta-600">d</strong>) = garis tengah penuh</p>
+            <p class="text-wood-700 font-semibold">• Jari-jari (<strong class="text-sage-700">r</strong>) = setengah diameter (<strong>d = 2 × r</strong>)</p>
+          </div>
+        </div>
+
+        <!-- Catatan Apersepsi 1 Benda Nyata & Panduan Skrip Guru/Tim -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Apersepsi 1 Benda -->
+          <div class="lg:col-span-5 bg-sand-100 border-2 border-sand-200 rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-sage-700 bg-sage-100 px-2.5 py-0.5 rounded-full">
+                Apersepsi Singkat (±3–5 Menit)
+              </span>
+              <span class="text-[11px] font-bold text-wood-500">Cukup 1 Benda</span>
+            </div>
+            <h2 class="font-display font-bold text-base text-wood-800">Mulai dari 1 Benda Nyata di Tangan</h2>
+        <!-- Panduan Singkat Guru & Tim -->
+        <div class="bg-sage-100/75 border-2 border-sage-400/50 rounded-2xl p-4 sm:p-5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sage-700 bg-cream-50 px-2.5 py-0.5 rounded-full border border-sage-200">
+              Panduan & Skrip Guru / Tim
+            </span>
+            <span class="text-xs font-bold text-sage-700">Sesi 1 • 15.20–16.00</span>
+          </div>
+          <ol class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-wood-800 font-semibold list-decimal list-inside leading-relaxed">
+            <li class="bg-cream-50/80 rounded-xl p-3 border border-sage-200">
+              <strong>Lilitkan tali:</strong> <em>"Lihat garis terakota ini—ini tali yang melingkari tepi luar benda tepat satu putaran penuh."</em>
+            </li>
+            <li class="bg-cream-50/80 rounded-xl p-3 border border-sage-200">
+              <strong>Buka & luruskan di penggaris:</strong> <em>"Saat lingkaran menggelinding, tali keliling itu kita luruskan di atas penggaris."</em>
+            </li>
+            <li class="bg-cream-50/80 rounded-xl p-3 border border-sage-200">
+              <strong>Bandingkan dengan diameter:</strong> <em>"Panjang keliling selalu memuat <strong>3 batang diameter (1d, 2d, 3d)</strong> ditambah sisa <strong>~0,14d</strong>. Jadi <strong>K ÷ d ≈ 3,14</strong> atau <strong>22/7</strong> (<strong>π</strong>)."</em>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Kontrol Pilihan Benda & Slider Diameter -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-cream-100 p-4 sm:p-5 rounded-2xl border-2 border-cream-200 no-print">
+          <div class="lg:col-span-7 space-y-2.5">
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-wood-600">
+              Preset Benda untuk Didemonstrasikan:
+            </label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button onclick="selectPresetObject(7, 'Tutup Botol')" id="preset-7"
+                class="preset-btn p-2.5 rounded-xl border-2 border-cream-300 bg-cream-50 hover:border-terracotta-400 text-left transition">
+                <span class="block text-xs font-extrabold text-wood-700">Tutup Botol</span>
+                <span class="text-xs font-bold text-terracotta-500">d = 7 cm</span>
+              </button>
+              <button onclick="selectPresetObject(10, 'Gelas Plastik')" id="preset-10"
+                class="preset-btn p-2.5 rounded-xl border-2 border-cream-300 bg-cream-50 hover:border-terracotta-400 text-left transition">
+                <span class="block text-xs font-extrabold text-wood-700">Gelas Plastik</span>
+                <span class="text-xs font-bold text-terracotta-500">d = 10 cm</span>
+              </button>
+              <button onclick="selectPresetObject(14, 'Piring Kecil')" id="preset-14"
+                class="preset-btn p-2.5 rounded-xl border-2 border-terracotta-400 bg-terracotta-100 text-left transition">
+                <span class="block text-xs font-extrabold text-wood-700">Piring Kecil</span>
+                <span class="text-xs font-bold text-terracotta-600">d = 14 cm</span>
+              </button>
+              <button onclick="selectPresetObject(21, 'Roda Mainan')" id="preset-21"
+                class="preset-btn p-2.5 rounded-xl border-2 border-cream-300 bg-cream-50 hover:border-terracotta-400 text-left transition">
+                <span class="block text-xs font-extrabold text-wood-700">Roda Mainan</span>
+                <span class="text-xs font-bold text-terracotta-500">d = 21 cm</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label for="diameterSlider" class="text-xs font-extrabold uppercase tracking-wider text-wood-600">
+                Geser Diameter (d):
+              </label>
+              <span id="simDiameterLabel" class="font-display font-bold text-sm sm:text-base text-terracotta-600 bg-cream-50 px-3 py-0.5 rounded-xl border border-cream-300">
+                14 cm (r = 7 cm)
+              </span>
+            </div>
+            <input id="diameterSlider" type="range" min="5" max="25" step="1" value="14" oninput="onSliderChange(this.value)" class="w-full" />
+            <div class="flex justify-between text-[11px] font-bold text-wood-500">
+              <span>5 cm (Kecil)</span>
+              <span>14 cm</span>
+              <span>25 cm (Besar)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Canvas Animasi Utama -->
+        <div class="relative bg-cream-100 border-2 border-cream-300 rounded-2xl p-3 sm:p-4 overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2 px-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="simObjectBadge" class="bg-wood-700 text-cream-50 text-xs font-bold px-3 py-1 rounded-full">
+                Benda: Piring Kecil (d = 14 cm)
+              </span>
+              <span id="simPiBadge" class="bg-sage-200 text-wood-800 text-xs font-extrabold px-3 py-1 rounded-full">
+                Saran π: 22/7 (Kelipatan 7)
+              </span>
+              <span id="simStepBadge" class="bg-warmgold-200 text-wood-800 text-xs font-extrabold px-3 py-1 rounded-full">
+                Tahap 0/4: Melilit di Tepi
+              </span>
+            </div>
+            <span id="simStatusText" class="text-xs font-extrabold text-terracotta-600">
+              Siap didemonstrasikan! Tekan tombol animasi di bawah.
+            </span>
+          </div>
+
+          <div id="canvasWrapper" class="w-full rounded-xl bg-cream-50 border border-cream-300 overflow-hidden">
+            <canvas id="unrollCanvas" class="block w-full"></canvas>
+          </div>
+
+          <!-- Tombol Kontrol Animasi (Lilit & Luruskan, Putar Ulang, Langkah Demi Langkah) -->
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3 no-print">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnPlayAnimation" onclick="startUnrollAnimation()"
+                class="btn-push bg-terracotta-400 hover:bg-terracotta-500 text-white font-display font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow-btn-terracotta flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                </svg>
+                <span>Lilit & Luruskan</span>
+              </button>
+
+              <button onclick="stepUnrollAnimation()"
+                class="btn-push bg-sage-600 hover:bg-sage-700 text-white font-display font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow-btn-sage flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+                </svg>
+                <span>Langkah Demi Langkah</span>
+              </button>
+
+              <button onclick="resetUnrollAnimation()"
+                class="btn-push bg-cream-50 hover:bg-cream-200 text-wood-700 border-2 border-cream-300 font-display font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-2xl">
+                Putar Ulang
+              </button>
+            </div>
+
+            <!-- Readout Hasil Simulasi -->
+            <div class="flex flex-wrap items-center gap-2 bg-cream-50 border-2 border-cream-300 px-3.5 py-2 rounded-2xl text-xs sm:text-sm">
+              <span class="font-bold text-wood-600">Keliling (K):</span>
+              <span id="simCircumferenceOutput" class="font-display font-bold text-sm sm:text-base text-sage-700">≈ 44,00 cm</span>
+              <span class="text-wood-500 font-bold">|</span>
+              <span class="font-bold text-wood-600">K ÷ d =</span>
+              <span class="font-display font-bold text-sm sm:text-base text-terracotta-600">3,14 (π)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Penjelasan Rasio + Tombol Lanjut ke Zona 2 -->
+        <div class="bg-sage-100/80 border-2 border-sage-400/50 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start sm:items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-sage-400 text-white flex items-center justify-center font-display font-bold text-lg shrink-0">
+              π
+            </div>
+            <div class="text-xs sm:text-sm text-wood-700 leading-relaxed">
+              <strong>Inti Penjelasan:</strong> Panjang keliling lingkaran selalu memuat <strong>3 batang diameter utuh</strong> ditambah <strong>sedikit sisa (~0,14 d)</strong>. Karena itulah <strong>K ÷ d</strong> selalu sekitar <strong>3,14</strong> atau <strong>22/7</strong>.
+            </div>
+          </div>
+
+          <button onclick="switchZone('lkpd')" class="no-print btn-push bg-warmgold-400 hover:bg-warmgold-500 text-wood-800 font-display font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-btn-gold shrink-0">
+            Lanjut ke Tabel LKPD (Siswa) →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ZONA 2: TABEL LKPD (MODE SISWA MENGISI)
+         ========================================================= -->
+    <section id="zone-lkpd" class="zone-panel hidden space-y-6">
+      <div class="bg-cream-50 border-2 border-cream-300 rounded-3xl p-6 sm:p-8 shadow-card print-card space-y-6">
+        <!-- Header Zona 2 -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 border-b-2 border-cream-200 pb-5">
+          <div class="space-y-1.5 max-w-xl">
+            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-sage-700 bg-sage-100 border border-sage-400/50 px-3 py-1 rounded-full">
+              <span>Zona 2 • Mode Siswa Mengisi</span>
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-wood-700 leading-tight">
+              Tabel LKPD Pengamatan Benda Nyata
+            </h2>
+            <p class="text-sm text-wood-600 leading-relaxed">
+              Sekarang giliran kalian! Praktikkan melilitkan tali pada <strong>2 benda utama</strong> (kecil & besar), tambah <strong>1 benda opsional</strong> jika waktu cukup, lalu isi Keliling (<strong>K</strong>) dan Diameter (<strong>d</strong>) di tabel.
+            </p>
+          </div>
+
+          <!-- Kartu Identitas Kelompok -->
+          <div class="bg-sand-100 border-2 border-sand-200 rounded-2xl p-4 w-full lg:w-96 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-wood-700 text-sm flex items-center gap-2">
+                <span class="w-5 h-5 rounded-md bg-sage-600 text-white text-xs flex items-center justify-center">✓</span>
+                Identitas Kelompok
+              </span>
+              <span id="saveIndicator" class="text-[11px] font-bold text-sage-700 bg-sage-100 px-2 py-0.5 rounded-lg">Siap diisi</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-extrabold text-wood-600 mb-0.5">Nama Kelompok</label>
+                <input id="groupName" type="text" placeholder="Contoh: Tim Lingkaran" oninput="saveIdentity()"
+                  class="w-full px-3 py-1.5 rounded-xl bg-cream-50 border-2 border-cream-300 focus:border-terracotta-400 focus:outline-none text-xs sm:text-sm font-bold text-wood-800" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-extrabold text-wood-600 mb-0.5">Kelas / Tanggal</label>
+                <input id="groupClass" type="text" value="5 SD" oninput="saveIdentity()"
+                  class="w-full px-3 py-1.5 rounded-xl bg-cream-50 border-2 border-cream-300 focus:border-terracotta-400 focus:outline-none text-xs sm:text-sm font-bold text-wood-800" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-extrabold text-wood-600 mb-0.5">Nama Anggota Kelompok</label>
+              <input id="groupMembers" type="text" placeholder="Tulis nama anggota..." oninput="saveIdentity()"
+                class="w-full px-3 py-1.5 rounded-xl bg-cream-50 border-2 border-cream-300 focus:border-terracotta-400 focus:outline-none text-xs sm:text-sm font-semibold text-wood-800" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Panduan Singkat Praktik 2 Benda + 1 Opsional -->
+        <div class="bg-cream-100 border-2 border-cream-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm text-wood-700 space-y-1">
+            <p class="font-display font-bold text-wood-800">Langkah Praktik Kelompok:</p>
+            <p>1. Lilitkan tali di pinggir benda, beri tanda ujungnya, lalu luruskan di penggaris sebagai <strong>Keliling (K)</strong>. &nbsp;2. Ukur garis tengah penuh sebagai <strong>Diameter (d)</strong>. &nbsp;3. Isikan ke <strong>2 baris utama</strong> (baris ke-3 opsional).</p>
+          </div>
+          <button onclick="fillExampleData()" class="no-print self-start sm:self-center text-xs font-extrabold text-wood-700 bg-warmgold-200 hover:bg-warmgold-400/70 px-3.5 py-2 rounded-xl border border-warmgold-400 transition shrink-0">
+            Isi Contoh Data
+          </button>
+        </div>
+
+        <!-- Tabel Interaktif -->
+        <div class="overflow-x-auto rounded-2xl border-2 border-cream-300">
+          <table class="w-full text-left border-collapse min-w-[620px]">
+            <thead>
+              <tr class="bg-sand-200 text-wood-800 text-xs sm:text-sm font-extrabold">
+                <th class="py-3.5 px-4 border-b-2 border-cream-300 w-12 text-center">No</th>
+                <th class="py-3.5 px-4 border-b-2 border-cream-300">Nama Benda Lingkaran</th>
+                <th class="py-3.5 px-4 border-b-2 border-cream-300 w-36">Keliling (K) cm</th>
+                <th class="py-3.5 px-4 border-b-2 border-cream-300 w-36">Diameter (d) cm</th>
+                <th class="py-3.5 px-4 border-b-2 border-cream-300 w-56">Hasil K ÷ d (2 Desimal)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y-2 divide-cream-200 bg-cream-50 text-sm">
+              <!-- Baris 1 -->
+              <tr>
+                <td class="py-3 px-4 text-center font-display font-bold text-wood-700">1</td>
+                <td class="py-3 px-4">
+                  <input id="objName1" type="text" placeholder="Benda utama 1 (misal: Tutup botol)" oninput="calculateRowRatio(1)"
+                    class="w-full px-3 py-2 rounded-xl bg-cream-100 border border-cream-300 focus:border-sage-600 focus:bg-white focus:outline-none font-semibold text-wood-800" />
+                </td>
+                <td class="py-3 px-4">
+                  <input id="objK1" type="number" step="0.1" min="0" placeholder="0.0" oninput="calculateRowRatio(1)"
+                    class="w-full px-3 py-2 rounded-xl bg-cream-100 border border-cream-300 focus:border-sage-600 focus:bg-white focus:outline-none font-bold text-wood-800" />
+                </td>
+                <td class="py-3 px-4">
+                  <input id="objD1" type="number" step="0.1" min="0" placeholder="0.0" oninput="calculateRowRatio(1)"
+                    class="w-full px-3 py-2 rounded-xl bg-cream-100 border border-cream-300 focus:border-sage-600 focus:bg-white focus:outline-none font-bold text-wood-800" />
+                </td>
+                <td class="py-3 px-4">
+                  <div id="objRatio1" class="text-xs font-bold text-wood-500 bg-cream-100 px-3 py-2 rounded-xl border border-cream-200">
+                    Isi K dan d untuk melihat hasil...
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Baris 2 -->
+              <tr>
+                <td class="py-3 px-4 text-center font-display font-bold text-wood-700">2</td>
+                <td class="py-3 px-4">
+                  <input id="objName2" type="text" placeholder="Benda utama 2 (misal: Piring kecil)" oninput="calculateRowRatio(2)"
+                    class="w-full px-3 py-2 rounded-xl bg-cream-100 border border-cream-300 focus:border-sage-600 focus:bg-white focus:outline-none font-semibold text-wood-800" />
+                </td>
+                <td class="py-3 px-4">
+                  <input id="objK2" type="number" step="0.1" min="0" placeholder="0.0" oninput="calculateRowRatio(2)"
+                    class="w-full px-3 py-2 rounded-xl bg-cream-100 border border-cream-300 focus:border-sage-600 focus:bg-white focus:outline-none font-bold text-wood-800" />
+                </td>
+                <td class="py-3 px-4">
+                  <input id="objD2" type="number" step="0.1" min="0" placeholder="0.0" oninput="calculateRowRatio(2)"
+                    class="w-full px-3 py-2 rounded-xl bg-cream-100 border border-cream-300 focus:border-sage-600 focus:bg-white focus:outline-none font-bold text-wood-800" />
+                </td>
+                <td class="py-3 px-4">
+                  <div id="objRatio2" class="text-xs font-bold text-wood-500 bg-cream-100 px-3 py-2 rounded-xl border border-cream-200">
+                    Isi K dan d untuk melihat hasil...
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Baris 3 (Opsional) -->
+              <tr class="bg-cream-100/40">
+                <td class="py-3 px-4 text-center font-display font-bold text-wood-500">3</td>
+                <td class="py-3 px-4">
+                  <input id="objName3" type="text" placeholder="Benda ke-3 (opsional jika waktu cukup)" oninput="calculateRowRatio(3)"
+                    class="w-full px-3 py-2 rounded-xl bg-cream-50 border border-cream-300 focus:border-sage-600 focus:bg-white focus:outline-none font-semibold text-wood-800" />
+                </td>
+                <td class="py-3 px-4">
+                  <input id="objK3" type="number" step="0.1" min="0" placeholder="0.0" oninput="calculateRowRatio(3)"
+                    class="w-full px-3 py-2 rounded-xl bg-cream-50 border border-cream-300 focus:border-sage-600 focus:bg-white focus:outline-none font-bold text-wood-800" />
+                </td>
+                <td class="py-3 px-4">
+                  <input id="objD3" type="number" step="0.1" min="0" placeholder="0.0" oninput="calculateRowRatio(3)"
+                    class="w-full px-3 py-2 rounded-xl bg-cream-50 border border-cream-300 focus:border-sage-600 focus:bg-white focus:outline-none font-bold text-wood-800" />
+                </td>
+                <td class="py-3 px-4">
+                  <div id="objRatio3" class="text-xs font-bold text-wood-500 bg-cream-50 px-3 py-2 rounded-xl border border-cream-200">
+                    Opsional (3 desimal/2 desimal)
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pertanyaan Pemantik & Isian Kesimpulan Nilai Pi -->
+        <div class="bg-sand-100 border-2 border-sand-200 rounded-2xl p-5 space-y-4">
+          <h3 class="font-display font-bold text-lg text-wood-700 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-xl bg-warmgold-400 text-wood-800 text-sm flex items-center justify-center">?</span>
+            Pertanyaan Pemantik & Kesimpulan Kelompok
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label class="block text-xs sm:text-sm font-extrabold text-wood-700">
+                1. Angka berapa yang paling mendekati hasil K ÷ d pada benda-benda kalian?
+              </label>
+              <input id="discussQ1" type="text" placeholder="Contoh: Sekitar 3,14 atau 3..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border-2 border-cream-300 focus:border-terracotta-400 focus:outline-none text-sm font-semibold text-wood-800" />
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="block text-xs sm:text-sm font-extrabold text-wood-700">
+                2. Jika diameter = 10 cm, kira-kira berapa kelilingnya tanpa tali? Jelaskan!
+              </label>
+              <input id="discussQ2" type="text" placeholder="Contoh: Sekitar 31,4 cm karena 3,14 × 10..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border-2 border-cream-300 focus:border-terracotta-400 focus:outline-none text-sm font-semibold text-wood-800" />
+            </div>
+          </div>
+
+          <!-- Isian Kesimpulan Nilai Pi -->
+          <div class="bg-cream-50 border-2 border-sage-400/60 rounded-2xl p-4 space-y-3">
+            <p class="text-xs sm:text-sm font-extrabold text-wood-700">
+              3. Lengkapi kesimpulan nilai π berikut:
+            </p>
+            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-bold text-wood-800 leading-loose">
+              <span>"Panjang keliling lingkaran selalu sekitar</span>
+              <input id="conclusionInput" type="text" placeholder="3,14 atau 22/7"
+                class="w-40 px-3 py-1 rounded-xl bg-warmgold-100 border-2 border-warmgold-400 text-center font-display font-bold text-wood-800 focus:outline-none" />
+              <span>kali panjang diameternya. Nilai tetap ini disebut</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-sage-200 text-wood-800 font-display">π (pi)</span>
+              <span>."</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <span class="text-xs font-bold text-wood-600">Pilih cepat:</span>
+              <button onclick="setConclusionPreset('3,14')" class="px-2.5 py-1 rounded-lg bg-warmgold-100 hover:bg-warmgold-200 border border-warmgold-400 text-xs font-extrabold text-wood-800">3,14</button>
+              <button onclick="setConclusionPreset('22/7')" class="px-2.5 py-1 rounded-lg bg-sage-100 hover:bg-sage-200 border border-sage-400 text-xs font-extrabold text-sage-700">22/7</button>
+              <button onclick="setConclusionPreset('3,14 atau 22/7')" class="px-2.5 py-1 rounded-lg bg-sand-100 hover:bg-sand-200 border border-cream-300 text-xs font-extrabold text-wood-700">3,14 atau 22/7</button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <button onclick="checkConclusion()" class="no-print btn-push bg-sage-600 hover:bg-sage-700 text-white font-display font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-btn-sage">
+                Cek Kesimpulan
+              </button>
+              <div id="conclusionFeedback" class="text-xs sm:text-sm font-extrabold"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigasi Antar Zona -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1 no-print">
+          <button onclick="switchZone('lab')" class="px-4 py-2 rounded-xl bg-sand-100 hover:bg-sand-200 text-wood-700 border border-cream-300 font-display font-semibold text-xs sm:text-sm">
+            ← Kembali ke Lab Tali
+          </button>
+          <button onclick="switchZone('soal')" class="btn-push bg-terracotta-400 hover:bg-terracotta-500 text-white font-display font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-btn-terracotta">
+            Lanjut ke Misi Soal Bertingkat →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ZONA 3: MISI SOAL BERTINGKAT (LEVEL 1–3 & 4 SOAL INTI)
+         ========================================================= -->
+    <section id="zone-soal" class="zone-panel hidden space-y-6">
+      <div class="bg-cream-50 border-2 border-cream-300 rounded-3xl p-6 sm:p-8 shadow-card print-card space-y-6">
+        <!-- Header Zona 3 -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-cream-200 pb-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-wood-700 bg-warmgold-200 px-3 py-1 rounded-full mb-1.5">
+              <span>Zona 3 • Misi Soal Bertingkat (Sesi 2 • 16.20–17.00)</span>
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-wood-700">
+              Latihan Keliling Lingkaran Level 1–3
+            </h2>
+            <p class="text-sm text-wood-600 mt-1">
+              Untuk sesi kelas 25 menit latihan inti, gunakan filter <strong>4 Soal Inti Kelas</strong> terlebih dahulu, lalu lanjutkan sisanya sesuai waktu atau latihan rumah.
+            </p>
+          </div>
+
+          <!-- Filter Cepat: 4 Soal Inti vs Semua 8 Soal & Level -->
+          <div class="flex flex-wrap gap-1.5 bg-cream-100 p-1.5 rounded-2xl border-2 border-cream-200 no-print">
+            <button onclick="filterLevel('core')" id="tab-core"
+              class="level-tab px-3.5 py-2 rounded-xl text-xs font-extrabold bg-terracotta-400 text-white transition">
+              4 Soal Inti Kelas ★
+            </button>
+            <button onclick="filterLevel('all')" id="tab-all"
+              class="level-tab px-3.5 py-2 rounded-xl text-xs font-extrabold text-wood-700 hover:bg-cream-200 transition">
+              Semua 8 Soal
+            </button>
+            <button onclick="filterLevel(1)" id="tab-1"
+              class="level-tab px-3.5 py-2 rounded-xl text-xs font-extrabold text-wood-700 hover:bg-cream-200 transition">
+              Level 1
+            </button>
+            <button onclick="filterLevel(2)" id="tab-2"
+              class="level-tab px-3.5 py-2 rounded-xl text-xs font-extrabold text-wood-700 hover:bg-cream-200 transition">
+              Level 2
+            </button>
+            <button onclick="filterLevel(3)" id="tab-3"
+              class="level-tab px-3.5 py-2 rounded-xl text-xs font-extrabold text-wood-700 hover:bg-cream-200 transition">
+              Level 3 Cerita
+            </button>
+          </div>
+        </div>
+
+        <!-- Kotak Rumus & Aturan Pi -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-cream-100 p-4 rounded-2xl border-2 border-cream-200 text-xs sm:text-sm">
+          <div class="flex items-center gap-3 bg-cream-50 p-3 rounded-xl border border-cream-300">
+            <span class="w-9 h-9 rounded-xl bg-terracotta-400 text-white font-display font-bold flex items-center justify-center shrink-0">d</span>
+            <div>
+              <p class="font-extrabold text-wood-700">Diketahui Diameter (d):</p>
+              <p class="font-display font-bold text-terracotta-600 text-base">K = π × d</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 bg-cream-50 p-3 rounded-xl border border-cream-300">
+            <span class="w-9 h-9 rounded-xl bg-sage-600 text-white font-display font-bold flex items-center justify-center shrink-0">r</span>
+            <div>
+              <p class="font-extrabold text-wood-700">Diketahui Jari-jari (r):</p>
+              <p class="font-display font-bold text-sage-700 text-base">K = 2 × π × r</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 bg-cream-50 p-3 rounded-xl border border-cream-300">
+            <span class="w-9 h-9 rounded-xl bg-warmgold-400 text-wood-800 font-display font-bold flex items-center justify-center shrink-0">π</span>
+            <div>
+              <p class="font-extrabold text-wood-700">Aturan Pilih π:</p>
+              <p class="text-xs font-bold text-wood-600">Kelipatan 7 → <strong>22/7</strong> | Lainnya → <strong>3,14</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Container Kartu Soal (Dirender Dinamis) -->
+        <div id="questionsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+        <!-- Navigasi Bawah Zona 3 -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 no-print">
+          <button onclick="switchZone('lkpd')" class="px-4 py-2 rounded-xl bg-sand-100 hover:bg-sand-200 text-wood-700 border border-cream-300 font-display font-semibold text-xs sm:text-sm">
+            ← Kembali ke Tabel LKPD
+          </button>
+          <button onclick="openSummaryModal()" class="btn-push bg-sage-600 hover:bg-sage-700 text-white font-display font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-btn-sage">
+            Lihat Ringkasan Hasil & Cetak
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL RINGKASAN HASIL KELOMPOK & CETAK
+       ========================================================= -->
+  <div id="summaryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-wood-800/50 backdrop-blur-sm p-4 no-print">
+    <div class="bg-cream-50 border-2 border-cream-300 rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl space-y-5 animate-pop max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 border-b-2 border-cream-200 pb-3">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-sage-700 bg-sage-100 px-2.5 py-0.5 rounded-full">Laporan Misi Detektif</span>
+          <h3 class="text-xl sm:text-2xl font-display font-bold text-wood-700 mt-1">Ringkasan Hasil Kelompok</h3>
+        </div>
+        <button onclick="closeSummaryModal()" class="w-9 h-9 rounded-xl bg-cream-200 hover:bg-cream-300 text-wood-700 font-bold flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <div id="summaryContent" class="space-y-4 text-sm text-wood-700"></div>
+
+      <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t-2 border-cream-200">
+        <button onclick="closeSummaryModal()" class="px-4 py-2.5 rounded-xl bg-cream-200 hover:bg-cream-300 font-display font-semibold text-wood-700 text-sm">
+          Tutup
+        </button>
+        <button onclick="printWorksheet()" class="btn-push px-5 py-2.5 rounded-xl bg-terracotta-400 hover:bg-terracotta-500 text-white font-display font-semibold text-sm shadow-btn-terracotta flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Cetak / Simpan PDF</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: ZONA, SIMULASI CANVAS, LKPD, SOAL & KONFETI
+       ========================================================= -->
+  <script>
+    /* -----------------------------------------------------------
+       1. STATE GLOBAL APLIKASI
+       ----------------------------------------------------------- */
+    const state = {
+      activeZone: 'lab', // 'lab' | 'lkpd' | 'soal'
+      diameter: 14,
+      objectName: 'Piring Kecil',
+      animProgress: 0, // 0 = diam melilit, 0 -> 1 = menggelinding & membuka tali
+      isAnimating: false,
+      animFrameId: null,
+      solvedQuestions: new Set(),
+      selectedPi: {},
+      revealedSolutions: new Set(),
+      currentFilter: 'core' // Default fokus 4 soal inti kelas agar sesuai durasi 25 menit latihan
+    };
+
+    /* -----------------------------------------------------------
+       2. NAVIGASI 3 ZONA UTAMA (LAB TALI / TABEL LKPD / MISI SOAL)
+       ----------------------------------------------------------- */
+    function switchZone(zoneName) {
+      state.activeZone = zoneName;
+      const panels = {
+        lab: document.getElementById('zone-lab'),
+        lkpd: document.getElementById('zone-lkpd'),
+        soal: document.getElementById('zone-soal')
+      };
+
+      Object.keys(panels).forEach(key => {
+        const el = panels[key];
+        const btn = document.getElementById('navZone-' + key);
+        const isCurrent = key === zoneName;
+
+        if (el) {
+          if (isCurrent) {
+            el.classList.remove('hidden');
+            el.classList.add('animate-pop');
+          } else {
+            el.classList.add('hidden');
+            el.classList.remove('animate-pop');
+          }
+        }
+
+        if (btn) {
+          btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+          if (isCurrent) {
+            btn.className = 'zone-nav-btn px-3 py-1.5 rounded-xl bg-terracotta-400 text-white shadow-sm transition flex items-center gap-1.5';
+          } else {
+            btn.className = 'zone-nav-btn px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-wood-700 border border-cream-300 transition flex items-center gap-1.5';
+          }
+        }
+      });
+
+      if (zoneName === 'lab') {
+        setTimeout(() => resizeUnrollCanvas(), 40);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* -----------------------------------------------------------
+       3. IDENTITAS KELOMPOK (LOCALSTORAGE RINGAN)
+       ----------------------------------------------------------- */
+    function saveIdentity() {
+      try {
+        const data = {
+          groupName: document.getElementById('groupName').value,
+          groupClass: document.getElementById('groupClass').value,
+          groupMembers: document.getElementById('groupMembers').value
+        };
+        localStorage.setItem('lkpd_lingkaran_id', JSON.stringify(data));
+        const badge = document.getElementById('saveIndicator');
+        badge.textContent = 'Tersimpan ✓';
+        badge.className = 'text-[11px] font-bold text-sage-700 bg-sage-200 px-2 py-0.5 rounded-lg';
+      } catch (e) {
+        // Abaikan jika storage dibatasi
+      }
+    }
+
+    function loadIdentity() {
+      try {
+        const raw = localStorage.getItem('lkpd_lingkaran_id');
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.groupName) document.getElementById('groupName').value = data.groupName;
+        if (data.groupClass) document.getElementById('groupClass').value = data.groupClass;
+        if (data.groupMembers) document.getElementById('groupMembers').value = data.groupMembers;
+      } catch (e) {}
+    }
+
+    /* -----------------------------------------------------------
+       4. SIMULASI UNROLLING CIRCLE (HTML5 CANVAS RESPONSIF)
+       ----------------------------------------------------------- */
+    const canvas = document.getElementById('unrollCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeUnrollCanvas() {
+      const wrapper = document.getElementById('canvasWrapper');
+      if (!wrapper || wrapper.clientWidth === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rectWidth = wrapper.clientWidth;
+      const rectHeight = rectWidth < 520 ? 235 : 270;
+
+      canvas.width = rectWidth * dpr;
+      canvas.height = rectHeight * dpr;
+      canvas.style.height = rectHeight + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawUnrollScene();
+    }
+
+    function selectPresetObject(d, name) {
+      state.diameter = d;
+      state.objectName = name;
+      document.getElementById('diameterSlider').value = d;
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.className = 'preset-btn p-2.5 rounded-xl border-2 border-cream-300 bg-cream-50 hover:border-terracotta-400 text-left transition';
+      });
+      const activeBtn = document.getElementById('preset-' + d);
+      if (activeBtn) {
+        activeBtn.className = 'preset-btn p-2.5 rounded-xl border-2 border-terracotta-400 bg-terracotta-100 text-left transition';
+      }
+
+      updateSimLabels();
+      resetUnrollAnimation();
+    }
+
+    function onSliderChange(val) {
+      const d = parseInt(val, 10);
+      state.diameter = d;
+      const presetNames = { 7: 'Tutup Botol', 10: 'Gelas Plastik', 14: 'Piring Kecil', 21: 'Roda Mainan' };
+      state.objectName = presetNames[d] || 'Lingkaran Kustom';
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.className = 'preset-btn p-2.5 rounded-xl border-2 border-cream-300 bg-cream-50 hover:border-terracotta-400 text-left transition';
+      });
+      if (presetNames[d]) {
+        const activeBtn = document.getElementById('preset-' + d);
+        if (activeBtn) {
+          activeBtn.className = 'preset-btn p-2.5 rounded-xl border-2 border-terracotta-400 bg-terracotta-100 text-left transition';
+        }
+      }
+
+      updateSimLabels();
+      resetUnrollAnimation();
+    }
+
+    function updateSimLabels() {
+      const d = state.diameter;
+      const r = (d / 2).toString().replace('.', ',');
+      const isMult7 = d % 7 === 0;
+      const piVal = isMult7 ? (22 / 7) : 3.14;
+      const kVal = (d * piVal).toFixed(2).replace('.', ',');
+
+      document.getElementById('simDiameterLabel').textContent = `${d} cm (r = ${r} cm)`;
+      document.getElementById('simObjectBadge').textContent = `Benda: ${state.objectName} (d = ${d} cm)`;
+
+      const piBadge = document.getElementById('simPiBadge');
+      if (isMult7) {
+        piBadge.textContent = 'Saran π: 22/7 (Kelipatan 7)';
+        piBadge.className = 'bg-sage-200 text-wood-800 text-xs font-extrabold px-3 py-1 rounded-full';
+      } else {
+        piBadge.textContent = 'Saran π: 3,14 (Bukan kelipatan 7)';
+        piBadge.className = 'bg-warmgold-200 text-wood-800 text-xs font-extrabold px-3 py-1 rounded-full';
+      }
+
+      document.getElementById('simCircumferenceOutput').textContent = `≈ ${kVal} cm`;
+      updateStepIndicator();
+    }
+
+    function updateStepIndicator() {
+      const p = state.animProgress;
+      const stepBadge = document.getElementById('simStepBadge');
+      const statusText = document.getElementById('simStatusText');
+      const piFrac = Math.PI;
+
+      if (p <= 0.01) {
+        stepBadge.textContent = 'Tahap 0/4: Melilit di Tepi';
+        statusText.textContent = 'Tali masih melingkari tepi luar lingkaran.';
+      } else if (p < 1 / piFrac) {
+        stepBadge.textContent = 'Tahap 1/4: Batang 1d Terbuka';
+        statusText.textContent = 'Panjang tali yang terbuka mencapai 1 kali diameter (1d).';
+      } else if (p < 2 / piFrac) {
+        stepBadge.textContent = 'Tahap 2/4: Batang 2d Terbuka';
+        statusText.textContent = 'Panjang tali yang terbuka mencapai 2 kali diameter (2d).';
+      } else if (p < 3 / piFrac) {
+        stepBadge.textContent = 'Tahap 3/4: Batang 3d Terbuka';
+        statusText.textContent = 'Sudah 3 batang diameter utuh (3d), masih ada sedikit sisa!';
+      } else if (p < 0.995) {
+        stepBadge.textContent = 'Tahap 4/4: Sisa ~0,14d';
+        statusText.textContent = 'Menambahkan sisa ~0,14d hingga genap π × d!';
+      } else {
+        stepBadge.textContent = 'Selesai: K ≈ 3,14 × d';
+        statusText.textContent = '3 batang diameter utuh + sisa ~0,14d = Keliling (K)!';
+      }
+    }
+
+    function animateProgressTo(targetProgress, durationMs) {
+      if (state.animFrameId) cancelAnimationFrame(state.animFrameId);
+      state.isAnimating = true;
+
+      const startProgress = state.animProgress;
+      const startTime = performance.now();
+
+      function frame(now) {
+        const t = Math.min((now - startTime) / durationMs, 1);
+        const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        state.animProgress = startProgress + (targetProgress - startProgress) * eased;
+
+        drawUnrollScene();
+        updateStepIndicator();
+
+        if (t < 1 && state.isAnimating) {
+          state.animFrameId = requestAnimationFrame(frame);
+        } else {
+          state.isAnimating = false;
+          state.animProgress = targetProgress;
+          drawUnrollScene();
+          updateStepIndicator();
+        }
+      }
+
+      state.animFrameId = requestAnimationFrame(frame);
+    }
+
+    function startUnrollAnimation() {
+      if (state.animProgress >= 0.995) {
+        state.animProgress = 0;
+      }
+      animateProgressTo(1, 2400);
+    }
+
+    function stepUnrollAnimation() {
+      const piVal = Math.PI;
+      const checkpoints = [1 / piVal, 2 / piVal, 3 / piVal, 1];
+      const nextTarget = checkpoints.find(cp => cp > state.animProgress + 0.02);
+
+      if (nextTarget !== undefined) {
+        animateProgressTo(nextTarget, 850);
+      } else {
+        state.animProgress = 0;
+        animateProgressTo(1 / piVal, 850);
+      }
+    }
+
+    function resetUnrollAnimation() {
+      state.isAnimating = false;
+      if (state.animFrameId) cancelAnimationFrame(state.animFrameId);
+      state.animProgress = 0;
+      drawUnrollScene();
+      updateStepIndicator();
+    }
+
+    function drawUnrollScene() {
+      const wrapper = document.getElementById('canvasWrapper');
+      if (!wrapper || wrapper.clientWidth === 0) return;
+      const W = wrapper.clientWidth;
+      const H = W < 520 ? 235 : 270;
+
+      ctx.clearRect(0, 0, W, H);
+
+      const leftMargin = W < 520 ? 38 : 56;
+      const rightMargin = W < 520 ? 26 : 44;
+      const usableWidth = W - leftMargin - rightMargin;
+
+      const maxCmSpan = 82;
+      const pxPerCm = usableWidth / maxCmSpan;
+
+      const d = state.diameter;
+      const radiusPx = Math.max((d * pxPerCm) / 2, 16);
+      const dPx = radiusPx * 2;
+      const totalCircumferencePx = dPx * Math.PI;
+
+      const groundY = H - (W < 520 ? 68 : 78);
+      const startX = leftMargin;
+      const rolledDistance = totalCircumferencePx * state.animProgress;
+      const centerX = startX + rolledDistance;
+      const centerY = groundY - radiusPx;
+
+      // 1. Penggaris Virtual
+      drawVirtualRuler(ctx, startX, groundY + 14, usableWidth, pxPerCm, d);
+
+      // 2. Balok Perbandingan Diameter (1d, 2d, 3d, dan +0,14d)
+      const barY = groundY + 2;
+      const segments = [
+        { len: dPx, color: '#9EB190', label: '1d' },
+        { len: dPx, color: '#E3BE62', label: '2d' },
+        { len: dPx, color: '#9EB190', label: '3d' },
+        { len: dPx * (Math.PI - 3), color: '#D28365', label: '+0,14d' }
+      ];
+
+      let accumX = startX;
+      segments.forEach(seg => {
+        const segEnd = accumX + seg.len;
+        const visibleWidth = Math.max(0, Math.min(rolledDistance - (accumX - startX), seg.len));
+        if (visibleWidth > 0.5) {
+          ctx.fillStyle = seg.color;
+          ctx.beginPath();
+          ctx.roundRect(accumX, barY, visibleWidth, 8, 4);
+          ctx.fill();
+
+          if (visibleWidth > 18) {
+            ctx.fillStyle = '#422E27';
+            ctx.font = '700 10px Nunito, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(seg.label, accumX + visibleWidth / 2, barY - 4);
+          }
+        }
+        accumX = segEnd;
+      });
+
+      // 3. Tali Keliling yang Sudah Diluruskan
+      if (rolledDistance > 0) {
+        ctx.strokeStyle = '#BE6B4C';
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(startX, groundY);
+        ctx.lineTo(startX + rolledDistance, groundY);
+        ctx.stroke();
+      }
+
+      // 4. Lingkaran yang Menggelinding
+      ctx.save();
+      ctx.translate(centerX, centerY);
+      const rotationAngle = rolledDistance / radiusPx;
+      ctx.rotate(rotationAngle);
+
+      ctx.fillStyle = '#FDFBF7';
+      ctx.beginPath();
+      ctx.arc(0, 0, radiusPx, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#BCA993';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, radiusPx, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Garis Diameter di dalam lingkaran
+      ctx.strokeStyle = '#536446';
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(-radiusPx + 2, 0);
+      ctx.lineTo(radiusPx - 2, 0);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#573F37';
+      ctx.beginPath();
+      ctx.arc(0, 0, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Sisa Tali yang Masih Melilit
+      const remainingFraction = Math.max(0, 1 - state.animProgress);
+      if (remainingFraction > 0.005) {
+        const contactAngle = Math.PI / 2 - rotationAngle;
+        ctx.strokeStyle = '#D28365';
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(0, 0, radiusPx, contactAngle, contactAngle + Math.PI * 2 * remainingFraction);
+        ctx.stroke();
+      }
+
+      // Titik penanda spidol
+      const markerAngle = Math.PI / 2 - rotationAngle;
+      const mx = Math.cos(markerAngle) * radiusPx;
+      const my = Math.sin(markerAngle) * radiusPx;
+      ctx.fillStyle = '#A35538';
+      ctx.beginPath();
+      ctx.arc(mx, my, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.restore();
+
+      ctx.fillStyle = '#422E27';
+      ctx.font = '700 12px Fredoka, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`d = ${d} cm`, centerX, Math.max(18, centerY - radiusPx - 10));
+    }
+
+    function drawVirtualRuler(ctx, startX, topY, width, pxPerCm) {
+      const rulerHeight = 36;
+      ctx.fillStyle = '#EFE5D6';
+      ctx.strokeStyle = '#BCA993';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(startX - 8, topY, width + 16, rulerHeight, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      const maxCm = Math.floor(width / pxPerCm);
+      ctx.textAlign = 'center';
+
+      for (let cm = 0; cm <= maxCm; cm++) {
+        const x = startX + cm * pxPerCm;
+        const isMajor = cm % 5 === 0;
+        const tickLen = isMajor ? 13 : 7;
+
+        ctx.strokeStyle = isMajor ? '#573F37' : '#8A6D62';
+        ctx.lineWidth = isMajor ? 1.5 : 1;
+        ctx.beginPath();
+        ctx.moveTo(x, topY);
+        ctx.lineTo(x, topY + tickLen);
+        ctx.stroke();
+
+        if (isMajor && (cm % 10 === 0 || width > 480)) {
+          ctx.fillStyle = '#573F37';
+          ctx.font = '700 10px Nunito, sans-serif';
+          ctx.fillText(cm + '', x, topY + 26);
+        }
+      }
+
+      ctx.fillStyle = '#8A6D62';
+      ctx.font = '800 10px Nunito, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('cm', startX + width + 4, topY + 26);
+    }
+
+    /* -----------------------------------------------------------
+       5. TABEL PENGAMATAN LKPD & CEK KESIMPULAN
+       ----------------------------------------------------------- */
+    function calculateRowRatio(rowIdx) {
+      const kVal = parseFloat(document.getElementById('objK' + rowIdx).value);
+      const dVal = parseFloat(document.getElementById('objD' + rowIdx).value);
+      const targetBox = document.getElementById('objRatio' + rowIdx);
+
+      if (!kVal || !dVal || dVal <= 0) {
+        targetBox.textContent = rowIdx === 3 ? 'Opsional (2 desimal)' : 'Isi K dan d untuk melihat hasil...';
+        targetBox.className = 'text-xs font-bold text-wood-500 bg-cream-100 px-3 py-2 rounded-xl border border-cream-200';
+        return;
+      }
+
+      const ratio = kVal / dVal;
+      const formatted = ratio.toFixed(2).replace('.', ',');
+
+      if (ratio >= 2.95 && ratio <= 3.35) {
+        targetBox.innerHTML = `<span class="text-sage-700 font-display text-sm">${formatted}</span> <span class="block text-[11px] text-sage-700">Pas! Mendekati ~3,14 (π)</span>`;
+        targetBox.className = 'bg-sage-100 px-3 py-1.5 rounded-xl border border-sage-400 animate-pop';
+      } else {
+        targetBox.innerHTML = `<span class="text-terracotta-600 font-display text-sm">${formatted}</span> <span class="block text-[11px] text-wood-600">Coba cek lilitan tali & diameter</span>`;
+        targetBox.className = 'bg-warmgold-100 px-3 py-1.5 rounded-xl border border-warmgold-400';
+      }
+    }
+
+    function fillExampleData() {
+      document.getElementById('objName1').value = 'Tutup Botol Air';
+      document.getElementById('objK1').value = '22.0';
+      document.getElementById('objD1').value = '7.0';
+      calculateRowRatio(1);
+
+      document.getElementById('objName2').value = 'Piring Kecil';
+      document.getElementById('objK2').value = '44.0';
+      document.getElementById('objD2').value = '14.0';
+      calculateRowRatio(2);
+    }
+
+    function setConclusionPreset(val) {
+      document.getElementById('conclusionInput').value = val;
+      checkConclusion();
+    }
+
+    function checkConclusion() {
+      const val = document.getElementById('conclusionInput').value.trim().toLowerCase().replace(/\s+/g, '');
+      const fb = document.getElementById('conclusionFeedback');
+      const validKeywords = ['3,14', '3.14', '22/7', '3', '3,14atau22/7', '22/7atau3,14', 'pi', 'π'];
+
+      const isMatch = validKeywords.some(k => val.includes(k));
+      if (isMatch) {
+        fb.textContent = 'Tepat sekali! Nilai π mendekati 22/7 atau 3,14.';
+        fb.className = 'text-xs sm:text-sm font-extrabold text-sage-700 animate-pop';
+        triggerSoftConfetti();
+      } else {
+        fb.textContent = 'Coba lengkapi dengan 22/7 atau 3,14 ya!';
+        fb.className = 'text-xs sm:text-sm font-extrabold text-terracotta-600';
+      }
+    }
+
+    /* -----------------------------------------------------------
+       6. DATA & RENDER SOAL LATIHAN BERTINGKAT (8 SOAL)
+       ----------------------------------------------------------- */
+    const questionsData = [
+      {
+        id: 1,
+        level: 1,
+        isCore: true,
+        title: 'Tutup Toples Lingkaran',
+        badge: 'Level 1 • Soal Inti #1',
+        text: 'Sebuah tutup toples berbentuk lingkaran memiliki <strong>diameter (d) = 14 cm</strong>. Berapakah keliling tutup toples tersebut?',
+        unit: 'cm',
+        recommendedPi: '22/7',
+        answer: 44,
+        tolerance: 0.1,
+        hint: 'Diameter 14 cm adalah kelipatan 7, jadi pilih π = 22/7. Hitung K = (22/7) × 14.',
+        steps: [
+          'Diketahui diameter d = 14 cm (kelipatan 7 → gunakan π = 22/7).',
+          'Rumus keliling: K = π × d = 22/7 × 14.',
+          '14 ÷ 7 = 2, lalu 22 × 2 = 44 cm.'
+        ],
+        svgType: 'lid'
+      },
+      {
+        id: 2,
+        level: 1,
+        isCore: false,
+        title: 'Model Koin Peraga',
+        badge: 'Level 1 • Latihan Tambahan',
+        text: 'Sebuah model koin peraga berbentuk lingkaran memiliki <strong>diameter (d) = 10 cm</strong>. Hitunglah keliling lingkaran koin tersebut!',
+        unit: 'cm',
+        recommendedPi: '3.14',
+        answer: 31.4,
+        tolerance: 0.1,
+        hint: 'Diameter 10 cm bukan kelipatan 7, jadi pilih π = 3,14. Hitung K = 3,14 × 10.',
+        steps: [
+          'Diketahui diameter d = 10 cm (bukan kelipatan 7 → gunakan π = 3,14).',
+          'Rumus keliling: K = π × d = 3,14 × 10.',
+          'Mengalikan desimal dengan 10 menggeser koma 1 langkah ke kanan: 31,4 cm.'
+        ],
+        svgType: 'coin'
+      },
+      {
+        id: 3,
+        level: 2,
+        isCore: true,
+        title: 'Jam Dinding Kelas',
+        badge: 'Level 2 • Soal Inti #3',
+        text: 'Sebuah jam dinding berbentuk lingkaran memiliki <strong>jari-jari (r) = 21 cm</strong>. Berapa sentimeter keliling jam dinding tersebut?',
+        unit: 'cm',
+        recommendedPi: '22/7',
+        answer: 132,
+        tolerance: 0.2,
+        hint: 'Yang diketahui jari-jari r = 21 cm (kelipatan 7). Gunakan K = 2 × (22/7) × 21.',
+        steps: [
+          'Diketahui jari-jari r = 21 cm (kelipatan 7 → gunakan π = 22/7).',
+          'Rumus keliling: K = 2 × π × r = 2 × 22/7 × 21.',
+          '21 ÷ 7 = 3, lalu 2 × 22 × 3 = 132 cm.'
+        ],
+        svgType: 'clock'
+      },
+      {
+        id: 4,
+        level: 2,
+        isCore: true,
+        title: 'Piring Makan Ibu',
+        badge: 'Level 2 • Soal Inti #4',
+        text: 'Piring makan Ibu berbentuk lingkaran dengan <strong>jari-jari (r) = 10 cm</strong>. Hitunglah keliling piring tersebut!',
+        unit: 'cm',
+        recommendedPi: '3.14',
+        answer: 62.8,
+        tolerance: 0.2,
+        hint: 'Jari-jari r = 10 cm berarti diameternya d = 20 cm (bukan kelipatan 7). Gunakan K = 2 × 3,14 × 10.',
+        steps: [
+          'Diketahui jari-jari r = 10 cm (diameter d = 20 cm, bukan kelipatan 7 → π = 3,14).',
+          'Rumus keliling: K = 2 × 3,14 × 10.',
+          '2 × 3,14 = 6,28, lalu 6,28 × 10 = 62,8 cm.'
+        ],
+        svgType: 'plate'
+      },
+      {
+        id: 5,
+        level: 2,
+        isCore: false,
+        title: 'Misteri Diameter Roda Mainan',
+        badge: 'Level 2 • Mencari d dari K',
+        text: 'Diketahui <strong>keliling (K)</strong> sebuah roda mainan adalah <strong>44 cm</strong>. Jika π = 22/7, berapakah panjang <strong>diameter (d)</strong> roda mainan tersebut?',
+        unit: 'cm',
+        recommendedPi: '22/7',
+        answer: 14,
+        tolerance: 0.1,
+        hint: 'Untuk mencari diameter dari keliling: d = K ÷ π = 44 ÷ (22/7) = 44 × 7 ÷ 22.',
+        steps: [
+          'Diketahui keliling K = 44 cm dan π = 22/7.',
+          'Karena K = π × d, maka d = K ÷ π = 44 ÷ (22/7).',
+          'Ubah pembagian pecahan menjadi perkalian: 44 × 7 ÷ 22 = 2 × 7 = 14 cm.'
+        ],
+        svgType: 'wheel'
+      },
+      {
+        id: 6,
+        level: 3,
+        isCore: true,
+        title: 'Pagar Taman Sekolah',
+        badge: 'Level 3 Cerita • Soal Inti #6',
+        text: 'Di halaman sekolah terdapat taman bunga berbentuk lingkaran dengan <strong>diameter (d) = 28 m</strong>. Pak Kebun akan memasang pagar bambu di sekeliling taman. Berapa meter panjang pagar yang dibutuhkan?',
+        unit: 'm',
+        recommendedPi: '22/7',
+        answer: 88,
+        tolerance: 0.2,
+        hint: 'Panjang pagar di sekeliling taman = Keliling lingkaran. Karena d = 28 m (kelipatan 7), pakai π = 22/7.',
+        steps: [
+          'Kata "sekeliling" berarti kita menghitung keliling lingkaran dengan d = 28 m.',
+          '28 adalah kelipatan 7 → gunakan π = 22/7: K = 22/7 × 28.',
+          '28 ÷ 7 = 4, lalu 22 × 4 = 88 meter.'
+        ],
+        svgType: 'garden'
+      },
+      {
+        id: 7,
+        level: 3,
+        isCore: false,
+        title: 'Lintasan Lari Andi',
+        badge: 'Level 3 • Soal Cerita',
+        text: 'Andi berlari mengelilingi lapangan lingkaran berjari-jari <strong>r = 35 m</strong>. Jika Andi berlari sebanyak <strong>3 putaran</strong>, berapa meter total jarak yang ditempuh Andi?',
+        unit: 'm',
+        recommendedPi: '22/7',
+        answer: 660,
+        tolerance: 0.5,
+        hint: 'Cari dulu keliling 1 putaran: K = 2 × (22/7) × 35 = 220 m. Setelah itu kalikan 3 putaran!',
+        steps: [
+          'Keliling 1 putaran (r = 35 m, π = 22/7): K = 2 × 22/7 × 35 = 2 × 22 × 5 = 220 m.',
+          'Karena berlari 3 putaran penuh: Jarak total = 220 m × 3.',
+          '220 × 3 = 660 meter.'
+        ],
+        svgType: 'track'
+      },
+      {
+        id: 8,
+        level: 3,
+        isCore: false,
+        title: 'Roda Sepeda Budi',
+        badge: 'Level 3 • Soal Cerita',
+        text: 'Roda sepeda Budi memiliki <strong>diameter (d) = 50 cm</strong>. Jika roda berputar sebanyak <strong>10 kali</strong> di jalan lurus, berapa sentimeter jarak yang ditempuh sepeda Budi?',
+        unit: 'cm',
+        recommendedPi: '3.14',
+        answer: 1570,
+        tolerance: 1,
+        hint: 'Hitung keliling 1 kali putaran dengan π = 3,14: K = 3,14 × 50 = 157 cm, lalu kalikan 10!',
+        steps: [
+          'Keliling 1 putaran roda (d = 50 cm, bukan kelipatan 7 → π = 3,14): K = 3,14 × 50 = 157 cm.',
+          'Untuk 10 kali putaran di jalan lurus: Jarak = 157 cm × 10.',
+          '157 × 10 = 1.570 cm.'
+        ],
+        svgType: 'wheel'
+      }
+    ];
+
+    function getMiniIllustrationSVG(type) {
+      switch (type) {
+        case 'garden':
+          return `
+            <svg viewBox="0 0 100 100" class="w-16 h-16 shrink-0">
+              <circle cx="50" cy="50" r="36" fill="#ECF2E8" stroke="#6E825E" stroke-width="4" stroke-dasharray="6 4" class="animate-pulse-soft" />
+              <circle cx="50" cy="50" r="24" fill="#9EB190" />
+              <circle cx="42" cy="44" r="4" fill="#E3BE62" />
+              <circle cx="58" cy="46" r="4" fill="#D28365" />
+              <circle cx="50" cy="58" r="4" fill="#FDFBF7" />
+            </svg>`;
+        case 'track':
+          return `
+            <svg viewBox="0 0 100 100" class="w-16 h-16 shrink-0">
+              <circle cx="50" cy="50" r="36" fill="none" stroke="#DFD0BA" stroke-width="10" />
+              <circle cx="50" cy="50" r="36" fill="none" stroke="#D28365" stroke-width="2" stroke-dasharray="4 4" />
+              <circle cx="50" cy="50" r="22" fill="#D6E2CE" />
+              <g class="animate-orbit">
+                <circle cx="50" cy="14" r="6" fill="#573F37" />
+              </g>
+            </svg>`;
+        case 'wheel':
+          return `
+            <svg viewBox="0 0 100 100" class="w-16 h-16 shrink-0">
+              <g class="animate-spin-slow">
+                <circle cx="50" cy="50" r="36" fill="none" stroke="#573F37" stroke-width="6" />
+                <circle cx="50" cy="50" r="8" fill="#D28365" />
+                <line x1="50" y1="14" x2="50" y2="86" stroke="#8A6D62" stroke-width="2.5" />
+                <line x1="14" y1="50" x2="86" y2="50" stroke="#8A6D62" stroke-width="2.5" />
+                <line x1="25" y1="25" x2="75" y2="75" stroke="#8A6D62" stroke-width="2.5" />
+                <line x1="75" y1="25" x2="25" y2="75" stroke="#8A6D62" stroke-width="2.5" />
+              </g>
+            </svg>`;
+        case 'clock':
+          return `
+            <svg viewBox="0 0 100 100" class="w-16 h-16 shrink-0">
+              <circle cx="50" cy="50" r="36" fill="#FDFBF7" stroke="#D28365" stroke-width="5" />
+              <line x1="50" y1="50" x2="50" y2="26" stroke="#573F37" stroke-width="3.5" stroke-linecap="round" />
+              <line x1="50" y1="50" x2="70" y2="50" stroke="#6E825E" stroke-width="3" stroke-linecap="round" />
+              <circle cx="50" cy="50" r="4" fill="#D28365" />
+            </svg>`;
+        default:
+          return `
+            <svg viewBox="0 0 100 100" class="w-16 h-16 shrink-0">
+              <circle cx="50" cy="50" r="35" fill="#FBF3DC" stroke="#E3BE62" stroke-width="5" class="animate-pulse-soft" />
+              <line x1="17" y1="50" x2="83" y2="50" stroke="#8A6D62" stroke-width="2.5" stroke-dasharray="4 3" />
+              <circle cx="50" cy="50" r="3.5" fill="#573F37" />
+            </svg>`;
+      }
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const filtered = questionsData.filter(q => {
+        if (state.currentFilter === 'all') return true;
+        if (state.currentFilter === 'core') return q.isCore;
+        return q.level === state.currentFilter;
+      });
+
+      container.innerHTML = filtered.map(q => {
+        const isSolved = state.solvedQuestions.has(q.id);
+        const chosenPi = state.selectedPi[q.id] || '';
+        const isSolutionOpen = state.revealedSolutions.has(q.id);
+
+        return `
+          <div id="qCard-${q.id}" class="rounded-2xl border-2 ${isSolved ? 'border-sage-600 bg-sage-100/50' : 'border-cream-300 bg-cream-100'} p-5 flex flex-col justify-between gap-4 transition">
+            <div class="space-y-3">
+              <!-- Top Badges -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full ${q.isCore ? 'bg-terracotta-100 text-terracotta-600 border border-terracotta-200' : 'bg-sand-200 text-wood-700'}">
+                  ${q.badge}
+                </span>
+                <span id="qStar-${q.id}" class="font-display font-bold text-xs ${isSolved ? 'text-sage-700' : 'text-wood-500'}">
+                  ${isSolved ? '★ Selesai!' : '☆ Belum'}
+                </span>
+              </div>
+
+              <!-- Isi Soal + Ilustrasi -->
+              <div class="flex items-start gap-3.5">
+                ${getMiniIllustrationSVG(q.svgType)}
+                <div>
+                  <h3 class="font-display font-bold text-base text-wood-800 mb-1">${q.id}. ${q.title}</h3>
+                  <p class="text-xs sm:text-sm text-wood-700 leading-relaxed">${q.text}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Area Interaktif Pilih Pi, Input Jawaban & Pembahasan Langkah -->
+            <div class="space-y-3 pt-2 border-t border-cream-300/80">
+              <div class="flex flex-wrap items-center justify-between gap-2 no-print">
+                <span class="text-xs font-extrabold text-wood-600">Pilih π:</span>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="pickPi(${q.id}, '22/7')" id="piBtn-${q.id}-227"
+                    class="px-3 py-1 rounded-xl text-xs font-extrabold border-2 transition ${chosenPi === '22/7' ? 'bg-sage-600 text-white border-sage-700' : 'bg-cream-50 text-wood-700 border-cream-300 hover:border-sage-600'}">
+                    π = 22/7
+                  </button>
+                  <button onclick="pickPi(${q.id}, '3.14')" id="piBtn-${q.id}-314"
+                    class="px-3 py-1 rounded-xl text-xs font-extrabold border-2 transition ${chosenPi === '3.14' ? 'bg-warmgold-400 text-wood-800 border-warmgold-500' : 'bg-cream-50 text-wood-700 border-cream-300 hover:border-warmgold-400'}">
+                    π = 3,14
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <div class="relative flex-1">
+                  <input id="qInput-${q.id}" type="text" inputmode="decimal" placeholder="Ketik hasil (${q.unit})..."
+                    onkeydown="if(event.key==='Enter') checkQuestionAnswer(${q.id})"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border-2 border-cream-300 focus:border-terracotta-400 focus:outline-none text-sm font-bold text-wood-800 pr-12" />
+                  <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-extrabold text-wood-500">${q.unit}</span>
+                </div>
+
+                <button onclick="checkQuestionAnswer(${q.id})"
+                  class="no-print btn-push bg-terracotta-400 hover:bg-terracotta-500 text-white font-display font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-btn-terracotta shrink-0">
+                  Cek
+                </button>
+              </div>
+
+              <!-- Tombol Buka / Tutup Pembahasan Langkah demi Langkah -->
+              <div class="flex items-center justify-between no-print">
+                <button onclick="toggleSolution(${q.id})" class="text-xs font-extrabold text-sage-700 hover:underline flex items-center gap-1">
+                  <span>${isSolutionOpen ? '▾ Sembunyikan Pembahasan' : '▸ Lihat Langkah Pembahasan'}</span>
+                </button>
+              </div>
+
+              <div id="qSolutionBox-${q.id}" class="${isSolutionOpen ? '' : 'hidden'} bg-cream-50 border border-sage-400/60 rounded-xl p-3 text-xs text-wood-800 space-y-1">
+                <p class="font-extrabold text-sage-700">Langkah Penyelesaian:</p>
+                <ol class="list-decimal list-inside space-y-0.5 font-semibold">
+                  ${q.steps.map(st => `<li>${st}</li>`).join('')}
+                </ol>
+              </div>
+
+              <!-- Feedback & Petunjuk -->
+              <div id="qFeedback-${q.id}" class="text-xs font-bold leading-relaxed"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleSolution(qId) {
+      if (state.revealedSolutions.has(qId)) {
+        state.revealedSolutions.delete(qId);
+      } else {
+        state.revealedSolutions.add(qId);
+      }
+      const box = document.getElementById('qSolutionBox-' + qId);
+      if (box) {
+        box.classList.toggle('hidden');
+      }
+      renderQuestions();
+    }
+
+    function filterLevel(lvl) {
+      state.currentFilter = lvl;
+      document.querySelectorAll('.level-tab').forEach(btn => {
+        btn.className = 'level-tab px-3.5 py-2 rounded-xl text-xs font-extrabold text-wood-700 hover:bg-cream-200 transition';
+      });
+      const activeTab = document.getElementById('tab-' + lvl);
+      if (activeTab) {
+        activeTab.className = lvl === 'core'
+          ? 'level-tab px-3.5 py-2 rounded-xl text-xs font-extrabold bg-terracotta-400 text-white transition'
+          : 'level-tab px-3.5 py-2 rounded-xl text-xs font-extrabold bg-wood-700 text-cream-50 transition';
+      }
+      renderQuestions();
+    }
+
+    function pickPi(qId, piChoice) {
+      state.selectedPi[qId] = piChoice;
+      const q = questionsData.find(item => item.id === qId);
+      const fb = document.getElementById('qFeedback-' + qId);
+
+      const btn227 = document.getElementById(`piBtn-${qId}-227`);
+      const btn314 = document.getElementById(`piBtn-${qId}-314`);
+      if (btn227 && btn314) {
+        btn227.className = `px-3 py-1 rounded-xl text-xs font-extrabold border-2 transition ${piChoice === '22/7' ? 'bg-sage-600 text-white border-sage-700' : 'bg-cream-50 text-wood-700 border-cream-300'}`;
+        btn314.className = `px-3 py-1 rounded-xl text-xs font-extrabold border-2 transition ${piChoice === '3.14' ? 'bg-warmgold-400 text-wood-800 border-warmgold-500' : 'bg-cream-50 text-wood-700 border-cream-300'}`;
+      }
+
+      if (piChoice === q.recommendedPi) {
+        fb.innerHTML = `<span class="text-sage-700">Pilihan π tepat (${piChoice === '22/7' ? '22/7' : '3,14'})! Sekarang hitung hasilnya.</span>`;
+      } else {
+        fb.innerHTML = `<span class="text-warmgold-700">Tips: Angka di soal ini ${q.recommendedPi === '22/7' ? 'kelipatan 7, lebih mudah pakai 22/7' : 'bukan kelipatan 7, lebih mudah pakai 3,14'}.</span>`;
+      }
+    }
+
+    function checkQuestionAnswer(qId) {
+      const q = questionsData.find(item => item.id === qId);
+      const rawVal = document.getElementById('qInput-' + qId).value.trim().replace(',', '.').replace(/\./g, (m, offset, str) => {
+        const parts = str.split('.');
+        if (parts.length === 2 && parts[1].length === 3 && q.answer >= 1000) return '';
+        return '.';
+      });
+
+      const numVal = parseFloat(rawVal);
+      const fb = document.getElementById('qFeedback-' + qId);
+
+      if (isNaN(numVal)) {
+        fb.innerHTML = `<span class="text-terracotta-600">Masukkan angka jawabanmu terlebih dahulu ya!</span>`;
+        return;
+      }
+
+      if (Math.abs(numVal - q.answer) <= q.tolerance) {
+        state.solvedQuestions.add(qId);
+        state.revealedSolutions.add(qId);
+        updateStarCounter();
+        renderQuestions();
+
+        const updatedFb = document.getElementById('qFeedback-' + qId);
+        if (updatedFb) {
+          updatedFb.innerHTML = `<div class="bg-sage-200/80 text-wood-800 px-3 py-2 rounded-xl border border-sage-400">
+            <strong>Hebat! Jawaban Benar (${q.answer} ${q.unit})!</strong>
+          </div>`;
+        }
+        triggerSoftConfetti();
+      } else {
+        fb.innerHTML = `<div class="bg-terracotta-100 text-wood-800 px-3 py-2 rounded-xl border border-terracotta-200">
+          <strong>Belum tepat, yuk coba lagi!</strong><br/>Petunjuk: ${q.hint}
+        </div>`;
+      }
+    }
+
+    function updateStarCounter() {
+      document.getElementById('starCounter').textContent = `${state.solvedQuestions.size} / ${questionsData.length}`;
+    }
+
+    /* -----------------------------------------------------------
+       7. KONFETI LEMBUT SAAT BERHASIL
+       ----------------------------------------------------------- */
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let particles = [];
+    let confettiRunning = false;
+
+    function triggerSoftConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      const palette = ['#D28365', '#9EB190', '#E3BE62', '#8A6D62', '#F0CFC1'];
+
+      for (let i = 0; i < 42; i++) {
+        particles.push({
+          x: window.innerWidth * (0.25 + Math.random() * 0.5),
+          y: window.innerHeight * 0.35,
+          vx: (Math.random() - 0.5) * 9,
+          vy: -Math.random() * 8 - 3,
+          size: Math.random() * 7 + 4,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.2,
+          life: 1
+        });
+      }
+
+      if (!confettiRunning) {
+        confettiRunning = true;
+        requestAnimationFrame(updateConfetti);
+      }
+    }
+
+    function updateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.28;
+        p.rot += p.vRot;
+        p.life -= 0.016;
+
+        cCtx.save();
+        cCtx.globalAlpha = Math.max(0, p.life);
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate(p.rot);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        cCtx.restore();
+      });
+
+      particles = particles.filter(p => p.life > 0);
+      if (particles.length > 0) {
+        requestAnimationFrame(updateConfetti);
+      } else {
+        confettiRunning = false;
+      }
+    }
+
+    /* -----------------------------------------------------------
+       8. MODAL RINGKASAN HASIL & PRINT
+       ----------------------------------------------------------- */
+    function openSummaryModal() {
+      const groupName = document.getElementById('groupName').value.trim() || '(Belum diisi)';
+      const groupClass = document.getElementById('groupClass').value.trim() || '5 SD';
+      const groupMembers = document.getElementById('groupMembers').value.trim() || '(Belum diisi)';
+      const conclusion = document.getElementById('conclusionInput').value.trim() || '(Belum diisi)';
+
+      const rows = [1, 2, 3].map(i => {
+        const name = document.getElementById('objName' + i).value.trim();
+        const k = document.getElementById('objK' + i).value;
+        const d = document.getElementById('objD' + i).value;
+        if (!name && !k && !d) return null;
+        const ratio = (k && d && parseFloat(d) > 0) ? (parseFloat(k) / parseFloat(d)).toFixed(2).replace('.', ',') : '-';
+        return `<li class="flex justify-between bg-cream-100 px-3 py-1.5 rounded-lg border border-cream-200">
+          <span class="font-bold">${name || 'Benda ' + i}</span>
+          <span>K = ${k || '-'} cm, d = ${d || '-'} cm → <strong>K ÷ d = ${ratio}</strong></span>
+        </li>`;
+      }).filter(Boolean);
+
+      const summaryHtml = `
+        <div class="bg-cream-100 p-4 rounded-2xl border border-cream-300 space-y-1">
+          <p><strong>Nama Kelompok:</strong> ${groupName} (${groupClass})</p>
+          <p><strong>Anggota:</strong> ${groupMembers}</p>
+        </div>
+
+        <div class="space-y-1.5">
+          <p class="font-display font-bold text-wood-800">Hasil Eksplorasi Benda Nyata:</p>
+          ${rows.length ? `<ul class="space-y-1.5 text-xs">${rows.join('')}</ul>` : '<p class="text-xs text-wood-500 italic">Belum ada data benda yang dimasukkan ke tabel.</p>'}
+        </div>
+
+        <div class="bg-sage-100 p-3.5 rounded-2xl border border-sage-400/60 text-xs">
+          <p class="font-extrabold text-sage-700 mb-1">Kesimpulan Kelompok:</p>
+          <p class="font-bold text-wood-800">"Panjang keliling lingkaran selalu sekitar <u>${conclusion}</u> kali panjang diameternya."</p>
+        </div>
+
+        <div class="flex items-center justify-between bg-warmgold-100 p-4 rounded-2xl border border-warmgold-400">
+          <span class="font-display font-bold text-wood-800">Total Bintang Misi Soal:</span>
+          <span class="font-display font-bold text-xl text-terracotta-600">${state.solvedQuestions.size} / ${questionsData.length} Bintang ★</span>
+        </div>
+      `;
+
+      document.getElementById('summaryContent').innerHTML = summaryHtml;
+      const modal = document.getElementById('summaryModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSummaryModal() {
+      const modal = document.getElementById('summaryModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function printWorksheet() {
+      closeSummaryModal();
+      setTimeout(() => window.print(), 150);
+    }
+
+    /* -----------------------------------------------------------
+       9. INISIALISASI SAAT HALAMAN SELESAI DIMUAT
+       ----------------------------------------------------------- */
+    window.addEventListener('resize', resizeUnrollCanvas);
+
+    window.onload = function () {
+      loadIdentity();
+      switchZone('lab');
+      updateSimLabels();
+      renderQuestions();
+      resizeUnrollCanvas();
+    };
+  </script>
+</body>
+</html>
